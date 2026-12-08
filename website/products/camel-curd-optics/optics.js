@@ -1,6 +1,6 @@
 /* Shared browser and Node measurement functions. Coordinates use a 320 × 180 raster. */
 const Optics = (() => {
-  const version = '0.1.1';
+  const version = '0.1.3';
   function edge(frame, cx, cy, halfWidth, halfHeight) {
     const {data, width, height} = frame;
     const left = Math.round(cx*width)-halfWidth, mid = Math.round(cy*height);
@@ -20,6 +20,25 @@ const Optics = (() => {
       previous=current;
     }
     return best>=15 ? position : null;
+  }
+  /* Sub-pixel edge: the contrast-weighted centre of the best row and its two neighbours.
+     Whole-pixel edges round each reading by up to half a pixel, enough on a small gel peak to
+     fail the 5 % repeatability check on a steady jig (sim/README.md, finding 1). */
+  function edgeSubpixel(frame, cx, cy, halfWidth, halfHeight) {
+    const best=edge(frame,cx,cy,halfWidth,halfHeight);
+    if(best==null) return null;
+    const {data,width}=frame, left=Math.round(cx*width)-halfWidth;
+    const row=y=>{
+      let sum=0;
+      for(let x=left;x<=left+2*halfWidth;x++){const i=4*(y*width+x);sum+=(data[i]*.21+data[i+1]*.72+data[i+2]*.07);}
+      return sum/(2*halfWidth+1);
+    };
+    let num=0, den=0;
+    for(let y=best-1;y<=best+1;y++){
+      if(y-1<0||y>=frame.height) continue;
+      const c=Math.max(0,row(y)-row(y-1)); num+=c*y; den+=c;
+    }
+    return den>0 ? num/den : best;
   }
   function signature(data) {
     let hash=2166136261;
@@ -61,7 +80,7 @@ const Optics = (() => {
       prev=t;return {time_s:t,[field]:n};
     });
   }
-  return {version,edge,signature,evaluate,references};
+  return {version,edge,edgeSubpixel,signature,evaluate,references};
 })();
 if(typeof module!=='undefined') module.exports=Optics;
 

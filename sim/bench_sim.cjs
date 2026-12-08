@@ -2,7 +2,7 @@
  *
  * Renders 320 x 180 analysis frames of a cup whose surface edge rocks after the level stop
  * (a damped oscillation) beside a fixed marker, adds pixel noise, and runs every frame through the
- * lab's own Optics.edge (same tracking boxes as lab.js) and Optics.evaluate. Five drops per
+ * lab's own Optics.edgeSubpixel (same tracking boxes as lab.js) and Optics.evaluate. Five drops per
  * standard, as in docs/PENDULUM_CRADLE_SPEC_AND_TEST_PROTOCOL.md, then the protocol's
  * repeatability check (CV of peak below 5 percent).
  *
@@ -45,23 +45,11 @@ function frame(surfaceY, markerY, noise, r) {
   return {data, width: W, height: H};
 }
 
-/* Candidate, not in the lab: the same search as Optics.edge, then the contrast-weighted centre of
- * the best row and its neighbours, so a position can fall between pixel rows. */
-function edgeSubpixel(f, cx, cy, halfWidth, halfHeight) {
-  const best = Optics.edge(f, cx, cy, halfWidth, halfHeight);
-  if (best == null) return null;
-  const left = Math.round(cx * f.width) - halfWidth;
-  const row = y => { let s = 0; for (let x = left; x <= left + 2 * halfWidth; x++) { const i = 4 * (y * f.width + x);
-    s += f.data[i] * .21 + f.data[i + 1] * .72 + f.data[i + 2] * .07; } return s / (2 * halfWidth + 1); };
-  let num = 0, den = 0;
-  for (let y = best - 1; y <= best + 1; y++) { const c = Math.max(0, row(y) - row(y - 1)); num += c * y; den += c; }
-  return den > 0 ? num / den : best;
-}
-
 /* One drop: baseline, release at `release` s, damped wobble peaking at `ampPx`, at `freqHz`. */
 function drop({ampPx, freqHz, fps, noise = 3, damping = 1.5, release = 0.55, seconds = 3.0, phaseJitter = 0.02,
-               subpixel = false}, r) {
-  const track = subpixel ? edgeSubpixel : Optics.edge;
+               wholePixel = false}, r) {
+  // the lab tracks sub-pixel edges since optics 0.1.3; wholePixel replays the earlier tracker
+  const track = wholePixel ? Optics.edge : Optics.edgeSubpixel;
   // the surface lags the cup and peaks a quarter period after the stop, as in tools/generate_examples.py;
   // ampPx is the true peak, so divide by the height of the first crest of sin(wt)exp(-dt)
   const tPeak = Math.atan(2 * Math.PI * freqHz / damping) / (2 * Math.PI * freqHz);
@@ -109,8 +97,9 @@ const CASES = [
   {name: 'gel, 6 px wobble, 8 Hz, 30 fps', ampPx: 6, freqHz: 8, fps: 30},
   {name: 'gel, 6 px wobble, 8 Hz, 60 fps', ampPx: 6, freqHz: 8, fps: 60},
   {name: 'gel, 12 px wobble, 8 Hz, 30 fps', ampPx: 12, freqHz: 8, fps: 30},
-  {name: 'gel, 6 px, 1.5 Hz, 30 fps, sub-pixel tracking', ampPx: 6, freqHz: 1.5, fps: 30, subpixel: true},
-  {name: 'gel, 3 px, 1.5 Hz, 30 fps, sub-pixel tracking', ampPx: 3, freqHz: 1.5, fps: 30, subpixel: true},
+  {name: 'gel, 6 px, 1.5 Hz, 30 fps, whole-pixel edges (before 0.1.3)', ampPx: 6, freqHz: 1.5, fps: 30, wholePixel: true},
+  {name: 'gel, 3 px, 1.5 Hz, 30 fps, whole-pixel edges (before 0.1.3)', ampPx: 3, freqHz: 1.5, fps: 30, wholePixel: true},
+  {name: 'gel, 6 px, 8 Hz, 30 fps, whole-pixel edges (before 0.1.3)', ampPx: 6, freqHz: 8, fps: 30, wholePixel: true},
 ];
 
 if (require.main === module) {
@@ -119,7 +108,7 @@ if (require.main === module) {
   for (const c of CASES) {
     const r = sweep(c);
     report.cases[c.name] = {...c, ...r};
-    console.log(`${c.name.padEnd(46)} 5-drop sets passing CV<5%: ${(100 * r.pass_5pct_cv).toFixed(0).padStart(3)}%` +
+    console.log(`${c.name.padEnd(60)} 5-drop sets passing CV<5%: ${(100 * r.pass_5pct_cv).toFixed(0).padStart(3)}%` +
       `   mean peak / true: ${r.mean_peak_over_true.toFixed(2)}   all drops usable: ${(100 * r.all_drops_usable).toFixed(0)}%`);
   }
   const out = path.join(__dirname, 'results', 'bench_sim.json');
@@ -128,4 +117,4 @@ if (require.main === module) {
   console.log('wrote ' + out);
 }
 
-module.exports = {drop, standard, sweep, CASES, rng, edgeSubpixel};
+module.exports = {drop, standard, sweep, CASES, rng};

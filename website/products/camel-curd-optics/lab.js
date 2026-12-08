@@ -21,12 +21,12 @@ function render(t=video.currentTime){
   const row={t,signature:Optics.signature(image.data)};
   for(const [key,w,h,color] of [['surface',7,21,'#81f7d2'],['marker',6,20,'#ffbf61']]){
     const x=numeric(key+'X')/100,y=numeric(key+'Y')/100;
-    const pos=Optics.edge(image,x,y,w,h);
+    const pos=Optics.edgeSubpixel(image,x,y,w,h);
     row[key]=pos;ctx.strokeStyle=color;ctx.lineWidth=1;
     ctx.strokeRect(Math.round(x*320)-w-.5,Math.round(y*180)-h-.5,2*w+1,2*h+1);
-    if(pos!=null){ctx.fillStyle='white';ctx.fillRect(Math.round(x*320)-w-4,pos,2*w+8,1);}
+    if(pos!=null){ctx.fillStyle='white';ctx.fillRect(Math.round(x*320)-w-4,Math.round(pos),2*w+8,1);}
   }
-  const text=key=>row[key]==null?'unavailable':row[key]+' px';
+  const text=key=>row[key]==null?'unavailable':row[key].toFixed(1)+' px';
   const ref=refs.filter(r=>r.time_s<=t+.0001).at(-1);
   $('readout').textContent=t.toFixed(2)+' s  ·  surface '+text('surface')+'  ·  marker '+text('marker')+
     (ref?'  ·  reference '+(ref.storage_modulus_Pa!=null?ref.storage_modulus_Pa+' Pa':ref.firmness_N+' N')+' at '+ref.time_s+' s':'  ·  reference unavailable');

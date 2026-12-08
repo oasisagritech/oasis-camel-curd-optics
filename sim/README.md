@@ -4,7 +4,7 @@ Runs the pendulum-cradle bench test (docs/PENDULUM_CRADLE_SPEC_AND_TEST_PROTOCOL
 before the jig is built. `sim/bench_sim.cjs` renders 320 × 180 analysis frames of a cup whose
 surface edge wobbles after the stop (a damped oscillation that peaks a quarter period after
 contact, as in the modeled example videos) beside a fixed marker, with pixel noise. Every frame
-goes through the lab's own `Optics.edge` with the same tracking boxes as `lab.js`, and each drop
+goes through the lab's own `Optics.edgeSubpixel` with the same tracking boxes as `lab.js`, and each drop
 through `Optics.evaluate`. Five drops per standard, then the protocol's repeatability check: the
 coefficient of variation (CV) of the peak below 5%.
 
@@ -20,30 +20,29 @@ Nothing here is measured. Wobble frequency, damping and noise are assumptions.
 
 Share of 5-drop sets passing the 5% CV target, 40 sets per case (2.5 analysis px/mm):
 
-| Case | Passing | Mean peak ÷ true peak |
+| Case | Whole-pixel edges (before 0.1.3): passing, peak ÷ true | Sub-pixel edges (the lab since 0.1.3): passing, peak ÷ true |
 | --- | --- | --- |
-| Water, 12 px wobble, 1.5 Hz, 30 fps | 90% | 0.99 |
-| Gel, 6 px, 1.5 Hz, 30 fps | **65%** | 0.99 |
-| Gel, 3 px, 1.5 Hz, 30 fps | 78% (see 1) | 0.99 |
-| Gel, 6 px, 8 Hz, 30 fps | **5%** | **0.91** |
-| Gel, 6 px, 8 Hz, 60 fps | 60% | 0.99 |
-| Gel, 6 px, 1.5 Hz, 30 fps, sub-pixel tracking (not in the lab) | 100% | 1.00 |
-| Gel, 3 px, 1.5 Hz, 30 fps, sub-pixel tracking | 100% | 1.00 |
+| Water, 12 px wobble, 1.5 Hz, 30 fps | 90%, 0.99 | 100%, 1.00 |
+| Gel, 6 px, 1.5 Hz, 30 fps | **65%**, 0.99 | 100%, 1.00 |
+| Gel, 3 px, 1.5 Hz, 30 fps | 78% (see 1), 0.99 | 100%, 1.00 |
+| Gel, 6 px, 8 Hz, 30 fps | **5%**, **0.91** | **5%**, **0.89** |
+| Gel, 6 px, 8 Hz, 60 fps | 60%, 0.99 | 93%, 0.97 |
 
 1. **Whole-pixel edges limit the repeatability check.** `Optics.edge` returns whole analysis
    pixels, so each reading carries up to half a pixel of rounding at the baseline and at the
    peak. For a 6 px gel peak (2.4 mm) that alone puts the CV near 5%, and a jig that is truly
    repeatable to 2% failed the target in a third of sets. A small gel (3 px) often reads 3, 3, 3,
    3, 3 and "passes" because the rounding hides the variation, not because the jig is steady.
-   A sub-pixel estimate, the contrast-weighted centre of the best row and its two neighbours
-   (`edgeSubpixel` in the sim, 10 lines), made every set pass and removed the bias. It would
-   change the measurement contract (positions would no longer be whole analysis pixels), so it
-   has not been put into `optics.js`; it is offered for the next release.
+   A sub-pixel estimate, the contrast-weighted centre of the best row and its two neighbours,
+   made every set pass and removed the bias. **Fixed:** it is now `Optics.edgeSubpixel` in
+   `optics.js` and the lab uses it (optics 0.1.3, in the draft v0.1.3 release notes). Positions
+   and peaks are no longer whole analysis pixels.
 2. **Film at 60 fps if the gel rings quickly.** The modeled videos wobble at about 1.4 Hz, which
    30 fps samples well. A firm gel that rings at 8 Hz is caught at 30 fps only 3–4 times per
    cycle: the crest falls between frames, the peak reads about 10% low and varies from drop to
-   drop (5% of sets passed). At 60 fps the peak was right again. The protocol allows 30 or 60
-   fps; say 60, and check the wobble frequency in the first clips.
+   drop (5% of sets passed). At 60 fps the peak was right again. Sub-pixel edges do not help
+   here: the frames miss the crest. The protocol now asks for 60 fps; check the wobble
+   frequency in the first clips.
 3. Every drop in every case passed the lab's usability checks (marker steady, timing regular,
    edge found).
 

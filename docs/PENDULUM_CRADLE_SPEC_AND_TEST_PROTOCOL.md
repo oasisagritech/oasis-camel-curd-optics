@@ -49,7 +49,7 @@ CAD: `hardware/openscad/pendulum_cradle.scad`. Part status: **CAD drafted.** It 
 
 **Question:** does the cradle give repeatable peak displacement, no bounce and a steady camera?
 
-**Needed:** the assembled bench, a phone or USB camera at 30 or 60 fps with focus and exposure locked, 50 mL of tap water, a 50 mL cup of set gelatine, firm yogurt or agar, a timer, and the browser lab (`/products/camel-curd-optics/`).
+**Needed:** the assembled bench, a phone or USB camera at 60 fps (30 fps reads a firm gel that rings quickly about 10 % low; see `sim/README.md`) with focus and exposure locked, 50 mL of tap water, a 50 mL cup of set gelatine, firm yogurt or agar, a timer, and the browser lab (`/products/camel-curd-optics/`).
 
 **Minutes 0 to 2, setup.** Level the base and record the reading. Mount the camera, lock focus and exposure. Check the gold marker is at the left (about X 12, Y 44 percent), the right surface edge at about X 74, Y 48 percent, and the tray dot is visible at the bottom. Measure a 10 mm vertical mark to get the pixel scale (target near 2.5 px/mm).
 
