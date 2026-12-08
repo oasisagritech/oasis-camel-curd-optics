@@ -62,3 +62,9 @@ All sample videos, reference readings and economic fixtures were generated for t
 Project repository: [oasis-camel-curd-optics](https://github.com/oasisagritech/oasis-camel-curd-optics). The [Oasis product page](https://oasisagritech.org/products/camel-curd-optics/) uses the relative route `/products/camel-curd-optics/`. The integration packet records the pre-publication audit and reproducible coexistence checks.
 
 The product, bench kit and recovery example use the Oasis Hatch visual system. Fonts, drawings and branding assets are bundled for offline use.
+
+## License
+
+- Software: MIT, see [LICENSE](LICENSE).
+- Hardware design (the cradle CAD in [hardware/](hardware/)): CERN Open Hardware Licence Version 2, Permissive (CERN-OHL-P-2.0), see [LICENSE-HARDWARE.txt](LICENSE-HARDWARE.txt).
+- Documentation (this README and the other written guides, protocols and data sheets): Creative Commons Attribution 4.0 (CC BY 4.0), see [LICENSE-DOCS.txt](LICENSE-DOCS.txt).
