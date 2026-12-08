@@ -9,3 +9,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install pytest && cd website/products/camel-curd-optics/recovery && python -m pytest -q
+      - run: node --test tools/test-optics.cjs sim/test_bench_sim.cjs

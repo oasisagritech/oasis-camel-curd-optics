@@ -27,7 +27,7 @@ References are optional two-column UTF-8 CSVs. Header `time_s,storage_modulus_Pa
 
 ## Kit, trial and economics
 
-The pendulum-cradle bench test (water and gel standards, no milk) is preregistered on OSF before any data: [10.17605/OSF.IO/AHR7F](https://doi.org/10.17605/OSF.IO/AHR7F).
+The pendulum-cradle bench test (water and gel standards, no milk) is preregistered on OSF before any data: [10.17605/OSF.IO/AHR7F](https://doi.org/10.17605/OSF.IO/AHR7F). A [virtual run of that bench test](sim/README.md) checks the tracking and frame rate before the jig is built.
 
 The design, study plan and limitations are written up as a technical report: Haddad H. *Camel Curd Optics: a pendulum-cradle optical rig for testing whether the settling response of a small curd sample can inform cutting time in camel-milk cheesemaking*. Zenodo, 2026. [10.5281/zenodo.24877882](https://doi.org/10.5281/zenodo.24877882).
 

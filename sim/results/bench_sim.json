@@ -1,0 +1,80 @@
+{
+  "note": "Predicted from an assumed wobble, noise and 2 percent jig variation; not measured.",
+  "true_amplitude_cv": 0.02,
+  "cases": {
+    "gel, 3 px wobble, 1.5 Hz, 30 fps": {
+      "name": "gel, 3 px wobble, 1.5 Hz, 30 fps",
+      "ampPx": 3,
+      "freqHz": 1.5,
+      "fps": 30,
+      "pass_5pct_cv": 0.775,
+      "mean_peak_over_true": 0.9949999999999999,
+      "all_drops_usable": 1
+    },
+    "gel, 6 px wobble, 1.5 Hz, 30 fps": {
+      "name": "gel, 6 px wobble, 1.5 Hz, 30 fps",
+      "ampPx": 6,
+      "freqHz": 1.5,
+      "fps": 30,
+      "pass_5pct_cv": 0.65,
+      "mean_peak_over_true": 0.9924999999999997,
+      "all_drops_usable": 1
+    },
+    "water, 12 px wobble, 1.5 Hz, 30 fps": {
+      "name": "water, 12 px wobble, 1.5 Hz, 30 fps",
+      "ampPx": 12,
+      "freqHz": 1.5,
+      "fps": 30,
+      "pass_5pct_cv": 0.9,
+      "mean_peak_over_true": 0.9929166666666667,
+      "all_drops_usable": 1
+    },
+    "gel, 6 px wobble, 8 Hz, 30 fps": {
+      "name": "gel, 6 px wobble, 8 Hz, 30 fps",
+      "ampPx": 6,
+      "freqHz": 8,
+      "fps": 30,
+      "pass_5pct_cv": 0.05,
+      "mean_peak_over_true": 0.9116666666666665,
+      "all_drops_usable": 1
+    },
+    "gel, 6 px wobble, 8 Hz, 60 fps": {
+      "name": "gel, 6 px wobble, 8 Hz, 60 fps",
+      "ampPx": 6,
+      "freqHz": 8,
+      "fps": 60,
+      "pass_5pct_cv": 0.6,
+      "mean_peak_over_true": 0.9899999999999999,
+      "all_drops_usable": 1
+    },
+    "gel, 12 px wobble, 8 Hz, 30 fps": {
+      "name": "gel, 12 px wobble, 8 Hz, 30 fps",
+      "ampPx": 12,
+      "freqHz": 8,
+      "fps": 30,
+      "pass_5pct_cv": 0.15,
+      "mean_peak_over_true": 0.8995833333333332,
+      "all_drops_usable": 1
+    },
+    "gel, 6 px, 1.5 Hz, 30 fps, sub-pixel tracking": {
+      "name": "gel, 6 px, 1.5 Hz, 30 fps, sub-pixel tracking",
+      "ampPx": 6,
+      "freqHz": 1.5,
+      "fps": 30,
+      "subpixel": true,
+      "pass_5pct_cv": 1,
+      "mean_peak_over_true": 0.996387911080267,
+      "all_drops_usable": 1
+    },
+    "gel, 3 px, 1.5 Hz, 30 fps, sub-pixel tracking": {
+      "name": "gel, 3 px, 1.5 Hz, 30 fps, sub-pixel tracking",
+      "ampPx": 3,
+      "freqHz": 1.5,
+      "fps": 30,
+      "subpixel": true,
+      "pass_5pct_cv": 1,
+      "mean_peak_over_true": 0.9964475530783738,
+      "all_drops_usable": 1
+    }
+  }
+}
