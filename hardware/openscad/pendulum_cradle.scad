@@ -1,7 +1,6 @@
 // Camel Curd Optics: single-axis pendulum cradle (revision 2 option)
 // Oasis Agritech, CERN-OHL-P-2.0 (hardware design). Author: Hicham Haddad (ORCID 0009-0006-3958-1190).
-// STATUS: CAD drafted. Not yet rendered, exported to STL, sliced or printed.
-//         Open in OpenSCAD, render each part, and check clearances before printing.
+// STATUS: CAD drafted. Rendered to STL; not sliced or printed. Check clearances before printing.
 //
 // Export one part at a time, for example:
 //   openscad -o cradle.stl     -D 'part="cradle"'     pendulum_cradle.scad
