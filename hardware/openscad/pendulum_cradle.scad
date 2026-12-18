@@ -1,4 +1,4 @@
-// Camel Curd Optics: single-axis pendulum cradle (revision 2 option)
+// Camel Curd Optics: single-axis pendulum cradle (revision 3: rounded, ribbed, lighter parts)
 // Oasis Agritech, CERN-OHL-P-2.0 (hardware design). Author: Hicham Haddad (ORCID 0009-0006-3958-1190).
 // STATUS: CAD drafted. Rendered to STL; not sliced or printed. Check clearances before printing.
 //
@@ -62,17 +62,53 @@ pin_r12 = 17; pin_r15 = 26;
 module cyl_y(d, y0, y1) { translate([0, y1, 0]) rotate([90, 0, 0]) cylinder(d = d, h = y1 - y0); }
 module hex_y(af, y0, y1) { translate([0, y1, 0]) rotate([90, 0, 0]) cylinder(d = af / cos(30), h = y1 - y0, $fn = 6); }
 
-// ---------- cradle: plate + tray + cup lip (z relative to the axle) ----------
+// ---------- shared shape helpers (revision 3: rounded, ribbed, lighter) ----------
+// rr2d: rounded rectangle, centred. ext_y: extrude a 2D profile drawn in (x, z) along y.
+module rr2d(w, d, r) {   // hull of four corner circles: stays solid even when r = d/2 (a slot)
+  rr = min(r, w / 2, d / 2);
+  hull() for (sx = [-1, 1], sy = [-1, 1]) translate([sx * (w/2 - rr), sy * (d/2 - rr)]) circle(r = rr);
+}
+module ext_y(y0, y1) { translate([0, y1, 0]) rotate([90, 0, 0]) linear_extrude(height = y1 - y0) children(); }
+// rounded plate with a 0.6 mm chamfer on the bed edge (also stops elephant's foot)
+module plate(cx, cy, w, d, h, r) {
+  translate([cx, cy, 0]) hull() {
+    linear_extrude(height = 0.6) rr2d(w - 1.2, d - 1.2, max(r - 0.6, 0.5));
+    translate([0, 0, 0.6]) linear_extrude(height = h - 0.6) rr2d(w, d, r);
+  }
+}
+
+// ---------- cradle: rounded plate + spoked tray + cup lip (z relative to the axle) ----------
+tray_z0 = -(axle_to_floor + tray_t);   // -26.5, the bed face
+tray_ro = (cup_od + 7) / 2;            // tray ring outer radius = lip outer radius
+tray_ri = 18;                          // ring inner radius; the cup rim rests on r 18..30.5
+module cradle_plate_2d() {
+  r_top = plate_w / 2;
+  hull() {
+    translate([0, plate_top - r_top]) circle(r = r_top);
+    translate([0, tray_z0 + 3]) rr2d(plate_w, 6, 3);
+  }
+}
 module cradle() {
   difference() {
     union() {
-      // plate
-      translate([-plate_w/2, plate_y0, -(axle_to_floor + tray_t)])
-        cube([plate_w, plate_t, plate_top + axle_to_floor + tray_t]);
-      // tray under the cup, reaching toward the camera
-      translate([-tray_w/2, plate_y0 - (cup_od + 4), -(axle_to_floor + tray_t)])
-        cube([tray_w, cup_od + 4 + plate_t, tray_t]);
-      // lip around the cup base
+      // plate: rounded arch, lightening window below the axle
+      ext_y(plate_y0, plate_y1) difference() {
+        cradle_plate_2d();
+        translate([0, -17]) rr2d(30, 8, 3.9);   // 5 mm below the nut pocket, 4 mm above the tray
+      }
+      translate([0, 0, tray_z0]) {
+        // ring under the cup rim, with four spokes
+        translate([0, cup_cy, 0]) {
+          difference() { cylinder(r = tray_ro, h = tray_t); translate([0, 0, -0.1]) cylinder(r = tray_ri, h = tray_t + 0.2); }
+          for (a = [0, 90]) rotate([0, 0, a]) translate([-3, -tray_ro + 1, 0]) cube([6, 2 * tray_ro - 2, tray_t]);
+        }
+        // neck joining the ring to the plate, with rounded flanks
+        hull() {
+          translate([0, cup_cy + tray_ri, 0]) cylinder(r = 8, h = tray_t);
+          translate([-plate_w/2, plate_y0 - 1, 0]) cube([plate_w, plate_t + 1, tray_t]);
+        }
+      }
+      // lip around the cup base (fit unchanged)
       translate([0, cup_cy, -axle_to_floor])
         difference() {
           cylinder(d = cup_od + 7, h = 6);
@@ -92,12 +128,17 @@ module cradle() {
 }
 
 // ---------- weight arm (behind the stanchion; z relative to the axle) ----------
+// Note: the slot makes the printed arm about 4 g lighter than revision 2, which shifts the
+// pendulum period slightly; the bench calibration (docs) measures the period, so no constant changes.
 module arm() {
   difference() {
-    union() {
-      translate([0, arm_y0, 0]) rotate([-90, 0, 0]) cylinder(d = 24, h = arm_t);          // top disc
-      translate([-7, arm_y0, -arm_len]) cube([14, arm_t, arm_len]);                        // bar
-      translate([0, arm_y0, -arm_len]) rotate([-90, 0, 0]) cylinder(d = 24, h = arm_t);    // bottom boss
+    ext_y(arm_y0, arm_y1) difference() {
+      // two bosses joined by a 14 mm bar, with 6 mm fillets where they meet
+      offset(r = -6) offset(r = 6) union() {
+        circle(d = 24); translate([0, -arm_len]) circle(d = 24);
+        translate([0, -arm_len / 2]) square([14, arm_len], center = true);
+      }
+      translate([0, -arm_len / 2]) rr2d(5, arm_len - 36, 2.5);    // lightening slot
     }
     cyl_y(m8_clear, arm_y0 - 1, arm_y1 + 1);
     // M8 bolt head sits in a hex pocket on the back face so the arm turns with the bolt
@@ -108,21 +149,45 @@ module arm() {
   }
 }
 
-// ---------- stanchion block (z measured from the base top) ----------
+// ---------- stanchion (z measured from the base top) ----------
+foot_t = 5;
+head_top = axle_z + 34;                // 156, unchanged overall height
+// head: boss round the bearings, flat top that carries the cocking-pin holes (full 22 mm deep)
+module stanchion_head_2d() {
+  hull() {
+    translate([0, axle_z]) circle(r = 20);
+    translate([-3, head_top - 9]) rr2d(32, 18, 6);
+  }
+}
+// column: drawn 16 mm deep (y 3..19), stepped in from the head for a lighter I-shaped look
+col_y0 = 3; col_y1 = stan_len - 3;
+module stanchion_2d() {
+  difference() {
+    union() {
+      // tapered column, flared into the foot
+      polygon([[-24, foot_t - 0.01], [24, foot_t - 0.01], [12, axle_z - 14], [-12, axle_z - 14]]);
+      for (s = [-1, 1]) translate([s * 24, foot_t]) scale([s, 1]) difference() {
+        square([8, 8]); translate([8, 8]) circle(r = 8);
+      }
+    }
+    // A-frame window through the column
+    hull() {
+      translate([0, foot_t + 14]) rr2d(32, 8, 4);
+      translate([0, axle_z - 34]) circle(r = 4);
+    }
+  }
+}
 module stanchion() {
   difference() {
     union() {
-      // foot, bolted to the base board
-      translate([-40, -8, 0]) cube([80, stan_len + 16, 6]);
-      // column
-      translate([-15, 0, 0]) cube([30, stan_len, axle_z]);
-      // head block, wide enough for the pin holes
-      translate([-28, 0, axle_z - 28]) cube([56, stan_len, 62]);
+      plate(0, stan_len / 2, 80, stan_len + 16, foot_t, 6);
+      ext_y(0, stan_len) stanchion_head_2d();
+      ext_y(col_y0, col_y1) stanchion_2d();
     }
     translate([0, 0, axle_z]) {
       // bearing pockets: one from each face, with a thin web between
-      translate([0, 0, 0]) cyl_y(brg_od + brg_fit, -1, brg_w + 0.2);
-      translate([0, 0, 0]) cyl_y(brg_od + brg_fit, stan_len - brg_w - 0.2, stan_len + 1);
+      cyl_y(brg_od + brg_fit, -1, brg_w + 0.2);
+      cyl_y(brg_od + brg_fit, stan_len - brg_w - 0.2, stan_len + 1);
       cyl_y(m8_clear + 0.6, -1, stan_len + 1);
       // pin holes at the cocked positions (cradle turns counter-clockwise seen from the camera)
       for (p = [[pin_r12, 12], [pin_r15, 15]])
@@ -130,21 +195,23 @@ module stanchion() {
     }
     // four M5 holes in the foot
     for (x = [-32, 32], y = [-2, stan_len + 2])
-      translate([x, y, -1]) cylinder(d = 5.4, h = 8);
+      translate([x, y, -1]) cylinder(d = 5.4, h = foot_t + 2);
   }
 }
 
 // ---------- level stop post: damped stop for the weight boss ----------
 // The 20 x 20 x 4 mm silicone pad is glued into the pocket; the 24 mm weight boss (x = -12 at rest) rests against it at 0 degrees.
+stop_top = axle_z - arm_len + 14;      // 36
 module stop_post() {
   difference() {
     union() {
-      translate([-40, arm_y0 - 4, 0]) cube([30, arm_t + 8, 6]);                       // foot
-      translate([-26, arm_y0, 0]) cube([14, arm_t, axle_z - arm_len + 14]);           // column (+x face at x = -12)
+      plate(-25, arm_y0 + arm_t / 2, 30, arm_t + 8, foot_t, 4);
+      // wedge column: full-height +x face (x = -12), back face sloping
+      ext_y(arm_y0, arm_y1) polygon([[-12, 0], [-12, stop_top], [-19, stop_top], [-27, foot_t], [-27, 0]]);
     }
     // pad pocket on the +x face, centred on the weight-bolt height
     translate([-12 - 4, arm_y0 - 0.1, axle_z - arm_len - 10]) cube([4.1, arm_t + 0.2, 20]);
-    for (y = [arm_y0 - 2, arm_y1 + 2]) translate([-34, y, -1]) cylinder(d = 5.4, h = 8);
+    for (y = [arm_y0 - 2, arm_y1 + 2]) translate([-34, y, -1]) cylinder(d = 5.4, h = foot_t + 2);
   }
 }
 
@@ -154,8 +221,12 @@ marker_h = axle_z - axle_to_floor + fill_h + 2.9;   // a little above the liquid
 module marker_post() {
   translate([marker_x, cup_cy - 5, 0]) difference() {
     union() {
-      translate([-15, -5, 0]) cube([30, 20, 6]);
-      translate([-5, 0, 0]) cube([10, 10, marker_h]);
+      plate(0, 5, 28, 18, foot_t, 4);
+      // cross-section column (two 12 x 4 fins), solid 8 x 8 block at the top for the pin
+      translate([0, 5, 0]) {
+        for (a = [0, 90]) rotate([0, 0, a]) translate([-6, -2, 0]) cube([12, 4, marker_h - 12]);
+        translate([-4, -4, marker_h - 14]) cube([8, 8, 14]);
+      }
     }
     translate([0, 5, marker_h - 6]) rotate([0, 90, 0]) cylinder(d = 2.5, h = 12, center = true); // marker pin
   }

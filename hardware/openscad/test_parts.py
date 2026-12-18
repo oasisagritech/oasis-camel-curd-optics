@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from check_parts import render, volume, bbox, bed_area, inside
+from check_parts import render, volume, bbox, bed_area, inside, shells
 
 HERE = Path(__file__).parent
 BASE = json.loads((HERE / "baseline.json").read_text())
@@ -32,7 +32,7 @@ OPEN = {
 # points that must stay solid (load paths and contact faces)
 SOLID = {
     "cradle": [(24, -41, -24.5), (-24, -41, -24.5), (0, -17, -24.5), (0, -65, -24.5)],  # cup rests on these
-    "arm": [(0, 32, -50)],
+    "arm": [(4.75, 32, -50), (-4.75, 32, -50)],                                 # both rails beside the slot
     "stop_post": [(-13, 32, 34), (-13, 32, 10)],                                 # +x face around the pad
     "marker_post": [(-55, -41, 125)],
 }
@@ -78,3 +78,9 @@ def test_load_paths_still_solid(part):
     name, tris, _ = part
     for p in SOLID.get(name, []):
         assert inside(tris, p), f"{name}: {p} is empty"
+
+
+def test_one_connected_piece(part):
+    """One closed shell: a loose piece or an internal void would add a shell."""
+    name, tris, _ = part
+    assert shells(tris) == 1, f"{name}: {shells(tris)} shells"

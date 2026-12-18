@@ -6,13 +6,18 @@ Single-axis pendulum cradle with stanchion, arm and marker posts.
 
 Source: `pendulum_cradle.scad` (OpenSCAD 2021.01 or later). Board and sensor sizes are nominal: measure yours and edit the source before printing.
 
-| File | Size X × Y × Z (mm) |
-|---|---|
-| `stl/arm.stl` | 24 × 12 × 124 |
-| `stl/cradle.stl` | 61 × 67.5 × 58.5 |
-| `stl/marker_post.stl` | 30 × 20 × 127.4 |
-| `stl/stanchion.stl` | 80 × 38 × 156 |
-| `stl/stop_post.stl` | 30 × 20 × 36 |
+| File | Size X × Y × Z (mm) | Solid volume, rev 2 (cm³) | Rev 3 (cm³) | Saved |
+|---|---|---|---|---|
+| `stl/arm.stl` | 24 × 12 × 124 | 19.9 | 16.2 | 19% |
+| `stl/cradle.stl` | 61 × 67.5 × 58.5 | 40.4 | 31.8 | 21% |
+| `stl/marker_post.stl` | 28 × 18 × 127.4 | 15.7 | 12.0 | 23% |
+| `stl/stanchion.stl` | 80 × 38 × 156 | 145.5 | 81.4 | 44% |
+| `stl/stop_post.stl` | 30 × 20 × 36 | 7.4 | 5.8 | 21% |
+| **All five** | | 228.9 | 147.3 | 36% |
+
+**Revision 3 (2026-12-18):** rounded outlines, ribs and lightening cut-outs: an arched cradle plate, a spoked tray under the cup, an A-frame stanchion with a stepped 16 mm column, a slotted arm, a wedge stop post and a ribbed marker post. Every hole, pocket, the axle height and the marker height are unchanged, and each part still prints flat without supports. Volumes are solid volumes; actual filament depends on infill. The lighter arm shifts the pendulum period slightly; the bench calibration measures the period, so nothing else changes.
+
+Checks: `python -m pytest -q test_parts.py` renders every part and checks holes, bed contact, one connected piece and the saving.
 
 3D view: https://oasisagritech.org/designs/camel-curd-optics/
 

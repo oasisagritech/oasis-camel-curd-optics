@@ -80,6 +80,22 @@ def inside(tris, point):
     return bool(hit.sum() % 2)
 
 
+def shells(tris):
+    """Number of separate closed shells (triangles joined through shared vertices)."""
+    v = np.round(tris.reshape(-1, 3), 4)
+    _, idx = np.unique(v, axis=0, return_inverse=True)
+    idx = idx.reshape(-1, 3)
+    parent = list(range(idx.max() + 1))
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]; a = parent[a]
+        return a
+    for a, b, c in idx:
+        ra, rb, rc = find(a), find(b), find(c)
+        parent[rb] = ra; parent[find(rc)] = ra
+    return len({find(i) for i in np.unique(idx)})
+
+
 def measure(part, scad=SCAD):
     tris, _ = render(part, scad)
     lo, hi = bbox(tris)
