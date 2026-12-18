@@ -80,6 +80,18 @@ def inside(tris, point):
     return bool(hit.sum() % 2)
 
 
+def overhang_area(tris, axis=2, limit_deg=45.0, skip=0.7):
+    """Area of downward faces steeper than limit_deg from vertical, ignoring the bed plane and the
+    first `skip` mm above it (the 0.6 mm bed chamfer). These faces would need support or bridging."""
+    lo = tris[:, :, axis].min()
+    n = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+    area = np.linalg.norm(n, axis=1) / 2
+    unit = n[:, axis] / np.maximum(2 * area, 1e-12)
+    steep = unit < -np.cos(np.radians(limit_deg)) - 1e-6
+    above = tris[:, :, axis].max(axis=1) > lo + skip
+    return float(area[steep & above].sum())
+
+
 def shells(tris):
     """Number of separate closed shells (triangles joined through shared vertices)."""
     v = np.round(tris.reshape(-1, 3), 4)
@@ -101,6 +113,7 @@ def measure(part, scad=SCAD):
     lo, hi = bbox(tris)
     ax = 1 if part == "arm" else 2
     return {"volume": round(volume(tris), 1), "bed_area": round(bed_area(tris, ax), 1),
+            "overhang": round(overhang_area(tris, ax), 1),
             "size": [round(float(x), 2) for x in (hi - lo)]}
 
 

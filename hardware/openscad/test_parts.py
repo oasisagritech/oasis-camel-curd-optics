@@ -8,7 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from check_parts import render, volume, bbox, bed_area, inside, shells
+import math
+
+from check_parts import render, volume, bbox, bed_area, inside, shells, overhang_area
 
 HERE = Path(__file__).parent
 BASE = json.loads((HERE / "baseline.json").read_text())
@@ -84,3 +86,51 @@ def test_one_connected_piece(part):
     """One closed shell: a loose piece or an internal void would add a shell."""
     name, tris, _ = part
     assert shells(tris) == 1, f"{name}: {shells(tris)} shells"
+
+
+# holes as (centre, axis, diameter): a ring of points just inside each bore must stay empty,
+# so a rib that half-blocks a hole, or a bore that narrows, fails
+HOLES = {
+    "stanchion": [((0, 11, AXLE_Z), "y", 9.0), ((0, 3, AXLE_Z), "y", 22.15), ((0, 19, AXLE_Z), "y", 22.15),
+                  ((-3.534, 11, AXLE_Z + 16.629), "y", 4.3), ((-6.729, 11, AXLE_Z + 25.114), "y", 4.3),
+                  ((32, -2, 3), "z", 5.4), ((-32, -2, 3), "z", 5.4), ((32, 24, 3), "z", 5.4), ((-32, 24, 3), "z", 5.4)],
+    "cradle": [((0, -8, 0), "y", 8.4), ((0, -8, 17), "y", 4.3), ((0, -8, 26), "y", 4.3), ((29, -41, -19.5), "x", 3.2)],
+    "arm": [((0, 32, 0), "y", 8.4), ((0, 32, -100), "y", 12.5)],
+    "stop_post": [((-34, 24, 3), "z", 5.4), ((-34, 40, 3), "z", 5.4)],
+    "marker_post": [((-55, -41, 121.4), "x", 2.5)],
+}
+
+
+def _ring(c, axis, d, n=8):
+    r = d / 2 - 0.3
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        u, v = r * math.cos(a), r * math.sin(a)
+        x, y, z = c
+        yield {"x": (x, y + u, z + v), "y": (x + u, y, z + v), "z": (x + u, y + v, z)}[axis]
+
+
+def test_holes_full_diameter(part):
+    name, tris, _ = part
+    for c, axis, d in HOLES.get(name, []):
+        for p in _ring(c, axis, d):
+            assert not inside(tris, p), f"{name}: hole d{d} at {c} blocked at {p}"
+
+
+def test_no_new_overhangs(part):
+    """Downward faces steeper than 45 deg (need support or bridging) must not grow."""
+    name, tris, _ = part
+    ax = PRINT_AXIS.get(name, 2)
+    assert overhang_area(tris, ax) <= BASE[name]["overhang"] + 15, f"{name}: {overhang_area(tris, ax):.0f} vs {BASE[name]['overhang']:.0f} mm2"
+
+
+def test_print_height_unchanged(part):
+    name, tris, _ = part
+    lo, hi = bbox(tris)
+    assert abs((hi[2] - lo[2]) - BASE[name]["size"][2]) < 0.05
+
+
+def test_cup_floor_height_unchanged():
+    """The cup floor (tray top) stays 22.5 mm below the axle: it sets the centre of mass."""
+    tris, _ = render("cradle")
+    assert inside(tris, (24, -41, -22.7)) and not inside(tris, (24, -41, -22.3))

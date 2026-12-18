@@ -91,11 +91,8 @@ module cradle_plate_2d() {
 module cradle() {
   difference() {
     union() {
-      // plate: rounded arch, lightening window below the axle
-      ext_y(plate_y0, plate_y1) difference() {
-        cradle_plate_2d();
-        translate([0, -17]) rr2d(30, 8, 3.9);   // 5 mm below the nut pocket, 4 mm above the tray
-      }
+      // plate: rounded arch (no window: its flat ceiling would need bridging, and the cup hides it anyway)
+      ext_y(plate_y0, plate_y1) cradle_plate_2d();
       translate([0, 0, tray_z0]) {
         // ring under the cup rim, with four spokes
         translate([0, cup_cy, 0]) {
