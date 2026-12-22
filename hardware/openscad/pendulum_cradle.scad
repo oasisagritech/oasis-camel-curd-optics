@@ -1,4 +1,4 @@
-// Camel Curd Optics: single-axis pendulum cradle (revision 3: rounded, ribbed, lighter parts)
+// Camel Curd Optics: single-axis pendulum cradle (revision 3a: revision 3 plus a base-foot overlap fix)
 // Oasis Agritech, CERN-OHL-P-2.0 (hardware design). Author: Hicham Haddad (ORCID 0009-0006-3958-1190).
 // STATUS: CAD drafted. Rendered to STL; not sliced or printed. Check clearances before printing.
 //
@@ -177,7 +177,7 @@ module stanchion_2d() {
 module stanchion() {
   difference() {
     union() {
-      plate(0, stan_len / 2, 80, stan_len + 16, foot_t, 6);
+      plate(0, 8.5, 80, 33, foot_t, 6);   // rev 3a: foot ends at y = 25 so the stop post foot (y >= 26) does not overlap it
       ext_y(0, stan_len) stanchion_head_2d();
       ext_y(col_y0, col_y1) stanchion_2d();
     }
@@ -191,7 +191,7 @@ module stanchion() {
         translate([-p[0] * sin(p[1]), 0, p[0] * cos(p[1])]) cyl_y(pin_d, -1, stan_len + 1);
     }
     // four M5 holes in the foot
-    for (x = [-32, 32], y = [-2, stan_len + 2])
+    for (x = [-32, 32], y = [-2, stan_len - 2])   // rev 3a: rear holes at y = 20 (were 24)
       translate([x, y, -1]) cylinder(d = 5.4, h = foot_t + 2);
   }
 }
@@ -202,13 +202,13 @@ stop_top = axle_z - arm_len + 14;      // 36
 module stop_post() {
   difference() {
     union() {
-      plate(-25, arm_y0 + arm_t / 2, 30, arm_t + 8, foot_t, 4);
+      plate(-25, 37, 30, 22, foot_t, 4);   // rev 3a: foot y = 26..48 (was 22..42), clear of the stanchion foot
       // wedge column: full-height +x face (x = -12), back face sloping
       ext_y(arm_y0, arm_y1) polygon([[-12, 0], [-12, stop_top], [-19, stop_top], [-27, foot_t], [-27, 0]]);
     }
     // pad pocket on the +x face, centred on the weight-bolt height
     translate([-12 - 4, arm_y0 - 0.1, axle_z - arm_len - 10]) cube([4.1, arm_t + 0.2, 20]);
-    for (y = [arm_y0 - 2, arm_y1 + 2]) translate([-34, y, -1]) cylinder(d = 5.4, h = foot_t + 2);
+    for (y = [arm_y0 + 5, arm_y1 + 5]) translate([-34, y, -1]) cylinder(d = 5.4, h = foot_t + 2);   // rev 3a: holes at y = 31 and 43 (were 24 and 40)
   }
 }
 
