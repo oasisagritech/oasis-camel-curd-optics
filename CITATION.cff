@@ -10,7 +10,7 @@ authors:
   family-names: Haddad
   affiliation: Oasis Agritech
   orcid: https://orcid.org/0009-0006-3958-1190
-version: 0.1.2
+version: 0.1.3
 license: MIT
 repository-code: https://github.com/oasisagritech/oasis-camel-curd-optics
 url: https://oasisagritech.org/products/camel-curd-optics/
