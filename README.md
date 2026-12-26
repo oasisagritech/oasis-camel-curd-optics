@@ -63,6 +63,12 @@ Project repository: [oasis-camel-curd-optics](https://github.com/oasisagritech/o
 
 The product, bench kit and recovery example use the Oasis Hatch visual system. Fonts, drawings and branding assets are bundled for offline use.
 
+## Cite
+
+Haddad H. (2026). Camel Curd Optics v0.1.2 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847309
+
+This DOI always resolves to the latest archived version.
+
 ## License
 
 - Software: MIT, see [LICENSE](LICENSE).

@@ -39,7 +39,7 @@ function chart(){
   const end=rows.at(-1)?.t||1, x=t=>55+(w-82)*t/end, y=p=>84-p*55/ymax;
   g.font='18px sans-serif';g.fillStyle='#d1cadd';g.strokeStyle='#51485e';g.lineWidth=1;
   for(const level of [ymax,0,-ymax]){
-    g.beginPath();g.moveTo(52,y(level));g.lineTo(w-20,y(level));g.stroke();g.fillText(String(level),16,y(level)+5);
+    g.beginPath();g.moveTo(52,y(level));g.lineTo(w-20,y(level));g.stroke();g.fillText(String(Math.round(level*10)/10),16,y(level)+5);
   }
   g.fillText('px',12,18);g.fillText('0 s',52,h-12);g.fillText(end.toFixed(2)+' s',w-85,h-12);
   if(!rows.length){g.fillText('Run analysis to draw the response.',85,72);return;}
@@ -97,9 +97,11 @@ $('run').onclick=async()=>{
   }
   active=true;$('run').disabled=true;$('cancel').hidden=false;video.controls=false;
   try{
-    if(video.currentTime>.0001)await new Promise(resolve=>{video.addEventListener('seeked',resolve,{once:true});video.currentTime=0;});
+    if(video.currentTime>.0001)await new Promise((resolve,reject)=>{video.addEventListener('seeked',resolve,{once:true});video.addEventListener('error',()=>reject(new Error('The clip could not be decoded.')),{once:true});video.currentTime=0;});
     if(token!==generation||!active)return;
-    samples=[render(0)];video.playbackRate=1;
+    const first=render(0);
+    if(!first){reset('Measurement unusable. The first frame is not ready.');return;}
+    samples=[first];video.playbackRate=1;
     const collect=(_,m)=>{
       if(!active||token!==generation)return;
       const r=render(m.mediaTime);
