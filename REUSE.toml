@@ -1,0 +1,56 @@
+version = 1
+SPDX-PackageName = "oasis-camel-curd-optics"
+SPDX-PackageSupplier = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
+SPDX-PackageDownloadLocation = "https://github.com/oasisagritech/oasis-camel-curd-optics"
+
+# Later entries win over earlier ones. A licence tag inside a file wins over all of them.
+
+# Software: MIT (the default for anything not listed below)
+[[annotations]]
+path = ["**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Hicham Haddad (Oasis Agritech)"
+SPDX-License-Identifier = "MIT"
+
+# Documentation, images and example data: CC BY 4.0
+[[annotations]]
+path = ["**/*.md", "**/*.pdf", "**/*.csv", "**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.svg", "**/*.gif", "**/*.webp", "**/*.mp4", "**/*.wav", "CITATION.cff"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Hicham Haddad (Oasis Agritech)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Hardware design (CAD, wiring, parts lists): CERN-OHL-P-2.0
+[[annotations]]
+path = ["hardware/**", "bom/**", "**/BOM.csv", "**/bom.csv", "parts.csv", "**/*.scad", "**/*.stl", "**/*.3mf", "**/*.step", "**/*.stp", "**/*.dxf", "**/*.kicad_pcb", "**/*.kicad_sch", "**/*.kicad_pro", "**/*.f3d"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Hicham Haddad (Oasis Agritech)"
+SPDX-License-Identifier = "CERN-OHL-P-2.0"
+
+# Code is MIT even inside hardware folders (firmware, CAD scripts' helpers)
+[[annotations]]
+path = ["**/*.py", "**/*.ino", "**/*.c", "**/*.cpp", "**/*.h", "**/*.hpp", "**/*.js", "**/*.mjs", "**/*.cjs", "**/*.ts", "**/*.sh", "**/*.ps1", "**/*.yml", "**/*.yaml", "**/*.toml", "**/*.json", "**/*.html", "**/*.css", "**/*.ini", "**/*.cfg", "**/requirements*.txt", "**/.gitignore", "**/.gitattributes"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Hicham Haddad (Oasis Agritech)"
+SPDX-License-Identifier = "MIT"
+
+# Third party font: ibmplexmono
+[[annotations]]
+path = ["website/products/camel-curd-optics/fonts/ibmplexmono.ttf", "website/products/camel-curd-optics/fonts/ibmplexmono-OFL.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2017 IBM Corp. with Reserved Font Name 'Plex'"
+SPDX-License-Identifier = "OFL-1.1"
+
+# Third party font: ibmplexsans
+[[annotations]]
+path = ["website/products/camel-curd-optics/fonts/ibmplexsans.ttf", "website/products/camel-curd-optics/fonts/ibmplexsans-OFL.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2017 IBM Corp. with Reserved Font Name 'Plex'"
+SPDX-License-Identifier = "OFL-1.1"
+
+# Third party font: unbounded
+[[annotations]]
+path = ["website/products/camel-curd-optics/fonts/unbounded.ttf", "website/products/camel-curd-optics/fonts/unbounded-OFL.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)"
+SPDX-License-Identifier = "OFL-1.1"
+
