@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 Hicham Haddad (Oasis Agritech)
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Open Know-How (OKH) manifest, format v2.4 from the Internet of Production Alliance
+# (https://github.com/iop-alliance/OpenKnowHow). It lists, in machine-readable form, where the
+# documentation that DIN SPEC 3105-1 and the OSHWA definition ask for lives in this repository,
+# so that open hardware search engines and reviewers can find it.
+
+okhv = "2.4"
+name = "Camel Curd Optics"
+repo = "https://github.com/oasisagritech/oasis-camel-curd-optics"
+version = "0.1.3"
+release = "https://doi.org/10.5281/zenodo.24847309"
+license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
+licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
+organization = "Oasis Agritech"
+function = "A phone films a small cup of setting camel-milk curd on a pendulum cradle and measures how far the surface wobbles back. Bench test first; dairy trials will show whether it tracks firmness. Research design at technology readiness level 2: not yet field-tested."
+documentation-language = "en"
+technology-readiness-level = "OTRL-2"
+documentation-readiness-level = "ODRL-2"
+publication = "https://doi.org/10.5281/zenodo.24847309"
+readme = "README.md"
+contribution-guide = ".github/CONTRIBUTING.md"
+manufacturing-instructions = "hardware/openscad/README.md"
+source = ["hardware/openscad/pendulum_cradle.scad"]
+
+[[image]]
+location = "hardware/openscad/preview.png"
+depicts = "Preview of the Camel Curd Optics design"
+
+[[part]]
+name = "arm"
+tsdc = "3DP"
+source = "hardware/openscad/pendulum_cradle.scad"
+export = ["hardware/openscad/stl/arm.stl"]
+[part.outer-dimensions]
+width = 24.0
+depth = 12.0
+height = 124.0
+
+[[part]]
+name = "cradle"
+tsdc = "3DP"
+source = "hardware/openscad/pendulum_cradle.scad"
+export = ["hardware/openscad/stl/cradle.stl"]
+[part.outer-dimensions]
+width = 61.0
+depth = 67.5
+height = 58.5
+
+[[part]]
+name = "marker post"
+tsdc = "3DP"
+source = "hardware/openscad/pendulum_cradle.scad"
+export = ["hardware/openscad/stl/marker_post.stl"]
+[part.outer-dimensions]
+width = 28.0
+depth = 18.0
+height = 127.4
+
+[[part]]
+name = "stanchion"
+tsdc = "3DP"
+source = "hardware/openscad/pendulum_cradle.scad"
+export = ["hardware/openscad/stl/stanchion.stl"]
+[part.outer-dimensions]
+width = 80.0
+depth = 33.0
+height = 156.0
+
+[[part]]
+name = "stop post"
+tsdc = "3DP"
+source = "hardware/openscad/pendulum_cradle.scad"
+export = ["hardware/openscad/stl/stop_post.stl"]
+[part.outer-dimensions]
+width = 30.0
+depth = 22.0
+height = 36.0
+
+[[software]]
+release = "https://doi.org/10.5281/zenodo.24847309"
+installation-guide = "README.md"
