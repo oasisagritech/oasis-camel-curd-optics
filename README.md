@@ -2,7 +2,7 @@
 
 **Prototype (TRL 2)** · dairy calibration pending. This is the stage shown on [oasisagritech.org](https://oasisagritech.org/products/camel-curd-optics/).
 
-An offline Oasis Agritech research prototype for testing whether a small, gently tilted side sample can help a cheesemaker decide when to cut camel-milk curd. Release 0.1.1 includes a video viewer, dimensioned bench kit, trial protocol and a component-recovery calculator. The three videos are modeled. Hardware repeatability, predictive accuracy and saleable yield have yet to be measured.
+An offline Oasis Agritech research prototype for testing whether a small, gently tilted side sample can help a cheesemaker decide when to cut camel-milk curd. Release 0.1.3 includes a video viewer, dimensioned bench kit, trial protocol and a component-recovery calculator. The three videos are modeled. Hardware repeatability, predictive accuracy and saleable yield have yet to be measured.
 
 ## Start the lab
 
@@ -66,7 +66,7 @@ The product, bench kit and recovery example use the Oasis Hatch visual system. F
 
 ## Cite
 
-Haddad H. (2026). Camel Curd Optics v0.1.2 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847309
+Haddad H. (2026). Camel Curd Optics v0.1.3 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847309
 
 This DOI always resolves to the latest archived version.
 
