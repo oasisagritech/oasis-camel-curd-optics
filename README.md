@@ -1,5 +1,7 @@
 # Camel Curd Optics
 
+**Prototype (TRL 2)** · dairy calibration pending. This is the stage shown on [oasisagritech.org](https://oasisagritech.org/products/camel-curd-optics/).
+
 An offline Oasis Agritech research prototype for testing whether a small, gently tilted side sample can help a cheesemaker decide when to cut camel-milk curd. Release 0.1.1 includes a video viewer, dimensioned bench kit, trial protocol and a component-recovery calculator. The three videos are modeled. Hardware repeatability, predictive accuracy and saleable yield have yet to be measured.
 
 ## Start the lab
@@ -35,7 +37,6 @@ The design, study plan and limitations are written up as a technical report: Had
 - [Independent firmness calibration and randomized split-batch protocol](website/products/camel-curd-optics/kit/trial.html) · [Blank trial sheet](website/products/camel-curd-optics/kit/sheet.html)
 - [Component recovery worked example](website/products/camel-curd-optics/recovery/index.html) · [Input](website/products/camel-curd-optics/recovery/paired-v1.json) · [Expected output](website/products/camel-curd-optics/recovery/expected-v1.json)
 - [Product page](website/products/camel-curd-optics/index.html) · [Desktop preview](preview/desktop.png) · [Mobile preview](preview/mobile.png) · [Modeled camera-shake run](preview/camera-shake.png)
-- [Production ownership, patch application and Worker compatibility](integration/README.md)
 
 The least expensive physical test uses a borrowed camera and clamp, a fixed stripe, a rigid insert and water. Make five independent resets per standard with the same cup and stroke. If corrected responses overlap the reset spread, check the mount and stop before buying equipment. If they separate repeatably, progress to blinded dairy measurements. Compare against elapsed time and an experienced cheesemaker on independent batches including a reserved later day. Pre-agree quality and accuracy margins with the dairy.
 
@@ -59,7 +60,7 @@ The app has no JavaScript package installation or remote runtime dependency. To 
 
 All sample videos, reference readings and economic fixtures were generated for this project. No external dataset, partner record, private Drive content or article figure is bundled. Font files come from the [Google Fonts repository](https://github.com/google/fonts) under the SIL Open Font License; the corresponding notices are in the product's fonts folder. The papers and manufacturer material are linked in the [research protocol](website/products/camel-curd-optics/kit/trial.html).
 
-Project repository: [oasis-camel-curd-optics](https://github.com/oasisagritech/oasis-camel-curd-optics). The [Oasis product page](https://oasisagritech.org/products/camel-curd-optics/) uses the relative route `/products/camel-curd-optics/`. The integration packet records the pre-publication audit and reproducible coexistence checks.
+Project repository: [oasis-camel-curd-optics](https://github.com/oasisagritech/oasis-camel-curd-optics). The [Oasis product page](https://oasisagritech.org/products/camel-curd-optics/) uses the relative route `/products/camel-curd-optics/`.
 
 The product, bench kit and recovery example use the Oasis Hatch visual system. Fonts, drawings and branding assets are bundled for offline use.
 

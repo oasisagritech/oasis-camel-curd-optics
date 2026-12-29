@@ -6,8 +6,7 @@ stopped; the offline lab measures how far the curd surface wobbles back, as a po
 (release 0.1.1). The three demo videos are modeled, not real curd. Nothing yet shows that
 the reading predicts firmness, or that cutting by it improves yield.
 
-Read `README.md` first. `integration/README.md` is the pre-publication review packet from
-before the repo and page went live; its "returned 404" findings are historical.
+Read `README.md` first.
 
 ## Owner and priorities (all Oasis Agritech projects)
 
